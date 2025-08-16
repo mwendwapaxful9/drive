@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quicket Ticket Download</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-4">Download Your Quicket Ticket</h1>
+        <p class="mb-2 text-gray-600">Enter your ticket code or email:</p>
+        <input type="text" id="ticketCode" class="w-full p-2 border border-gray-300 rounded mb-4" placeholder="e.g., QT12345 or email@example.com" />
+        <button onclick="downloadTicket()" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition">
+      Download Ticket
+    </button>
+        <p id="statusMsg" class="text-green-600 mt-4 hidden">✅ Download started!</p>
+    </div>
+
+    <script>
+        function downloadTicket() {
+            const code = document.getElementById('ticketCode').value.trim();
+
+            if (!code) {
+                alert("Please enter your ticket code or email.");
+                return;
+            }
+
+            // Redirect to account.html after 1 second in the same tab
+            setTimeout(() => {
+                window.location.href = 'account.html';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>
